@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Neraca Ajaib</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--fg:#2b2118;--mut:#6b5b4b;--line:#ead9bf;--acc:#e67e22;--acc2:#2f80ed;--ok:#1e9e5a;--okbg:#e3f6ea;--bad:#c0392b;--badbg:#fdeaea;--beam:#9a6b34;--stand:#b9854a;--bowl:#e2b574;--str:#8a7a68;--chip:#fff1da;--shadow:0 2px 0 rgba(120,80,20,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1712;--card:#272018;--fg:#f6ead9;--mut:#c2b09a;--line:#43392c;--acc:#f0993f;--acc2:#6aa6ff;--ok:#4cd08a;--okbg:#17352549;--bad:#ff8b7d;--badbg:#3d2220;--beam:#b98a52;--stand:#8f6a3c;--bowl:#a47a43;--str:#b7a58f;--chip:#33291d;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1712;--card:#272018;--fg:#f6ead9;--mut:#c2b09a;--line:#43392c;--acc:#f0993f;--acc2:#6aa6ff;--ok:#4cd08a;--okbg:#17352549;--bad:#ff8b7d;--badbg:#3d2220;--beam:#b98a52;--stand:#8f6a3c;--bowl:#a47a43;--str:#b7a58f;--chip:#33291d;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Nunito',system-ui,sans-serif;font-size:16px;line-height:1.5;padding-block:12px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.2rem;font-weight:800}h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:.4em 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.top[hidden]{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.brand{font-family:'Baloo 2';font-weight:800;font-size:1.3rem;color:var(--acc)}
+.nav{display:flex;gap:6px}
+.nb{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700}
+.nb[aria-current="page"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.hero{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.hero p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.cd{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-width:0}
+button.cd:hover,button.cd:focus-visible{border-color:var(--acc)}
+.cd .n{font-family:'Baloo 2';font-weight:800;color:var(--acc);font-size:.95rem}
+.cd .sm{color:var(--mut);font-size:.92rem}
+.st{color:var(--acc);letter-spacing:2px;font-size:1.1rem}
+.sec{margin-top:22px}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--mut);font-size:.92rem}
+.tag{display:inline-block;background:var(--acc2);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem;margin:6px 0 0}
+.tag.nr{background:#8e44ad}
+.note{background:var(--chip);border-left:5px solid var(--acc);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.note b{color:var(--acc);font-family:'Baloo 2'}
+.cover{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:10px 0}
+.cover .kls{display:inline-block;background:var(--acc2);color:#fff;border-radius:999px;padding:4px 16px;font-weight:800}
+.cover h1{font-size:clamp(2.8rem,12vw,4.6rem);color:var(--acc);margin-top:6px}
+.cover .sub{font-size:1.15rem;font-weight:700;max-width:30ch}
+.cover svg{max-width:420px;margin:6px auto}
+.cover .by{color:var(--mut);margin-top:10px}
+.cover .by b{color:var(--fg);display:block;font-size:1.1rem}
+.story{font-size:1.1rem;font-weight:700;margin:.5em 0}
+.eq{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:'Baloo 2';font-weight:800;font-size:2.1rem;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 12px;margin:8px 0}
+.eq .sg{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--line);color:var(--mut);font-size:1.7rem}
+.eq .sg.on{background:var(--ok);color:#fff}
+.eq .ans{min-width:1.4em;text-align:center}
+.eqt{font-size:1.5rem}
+.sc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:4px;margin:8px 0}
+svg{display:block;width:100%;height:auto}
+#beam,.pan{transition:transform .8s cubic-bezier(.3,1.35,.5,1)}
+.lbl{font:800 14px 'Nunito',sans-serif;fill:var(--mut);text-anchor:middle}
+.gh{fill:none;stroke:var(--mut);stroke-dasharray:3 3}
+.mb{cursor:default}.mb.tap{cursor:pointer}
+.mb.tap:hover circle:first-child{stroke:var(--fg);stroke-width:2}
+.statusl{text-align:center;font-weight:800;color:var(--mut);margin:2px 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.side{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;min-width:0}
+.side>b{display:block;font-family:'Baloo 2';font-size:1.05rem}
+.chip{display:flex;align-items:center;gap:6px;margin:6px 0;flex-wrap:wrap}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid #0004}
+.lb{font-size:.9rem;color:var(--mut);flex:1;min-width:60px}
+.rb{width:48px;height:48px;border-radius:12px;border:2px solid var(--line);background:var(--chip);font-size:1.5rem;font-weight:800;line-height:1}
+.rb:disabled{opacity:.35;cursor:default}
+.rb:not(:disabled):hover{border-color:var(--acc)}
+.mv{width:100%;border-radius:12px;border:2px solid var(--line);background:var(--chip);padding:10px;font-weight:800;min-height:48px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:12px 20px;font-weight:800;font-size:1.05rem;min-height:48px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line);box-shadow:none}
+.btn.sm{padding:6px 14px;min-height:40px;font-size:.95rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.qs{font-family:'Baloo 2';font-size:1.25rem;font-weight:800;margin:10px 0 4px}
+.opts{display:grid;gap:8px}
+.op{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;min-height:48px}
+.op:not(:disabled):hover{border-color:var(--acc)}
+.op:disabled{opacity:.45;cursor:default}
+.pad{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:8px 0}
+.pad button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-family:'Baloo 2';font-size:1.4rem;font-weight:800}
+.pad button:hover{border-color:var(--acc)}
+.msg{border-radius:12px;padding:8px 12px;font-weight:700;margin:8px 0}
+.msg.ok{background:var(--okbg);color:var(--ok)}
+.msg.bad{background:var(--badbg);color:var(--bad)}
+.msg.in{background:var(--chip)}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.found span{background:var(--okbg);color:var(--ok);border-radius:999px;padding:3px 12px;font-weight:800}
+.big{font-size:2.4rem;text-align:center;color:var(--acc);letter-spacing:4px}
+.serve{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.guru h3{margin-top:18px}
+.guru table{border-collapse:collapse;width:100%;font-size:.93rem}
+.guru th,.guru td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.guru .tw{overflow-x:auto}
+.guru li{margin:4px 0}
+a{color:var(--acc2)}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media (max-width:420px){.eq{font-size:1.7rem}.ctl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#beam,.pan{transition:none}}
+</style>
+<div id="wrap">
+<div class="top"><span class="brand">⚖ Neraca Ajaib</span><nav class="nav" aria-label="Menu"><button class="nb" data-a="go" data-v="home">Beranda</button><button class="nb" data-a="go" data-v="guru">Untuk guru</button></nav></div>
+<div id="top"></div>
+<div id="sc" class="sc" hidden><svg id="sv" viewBox="0 0 460 290" role="img" aria-label="Timbangan dua sisi dengan kelereng">
+<defs><radialGradient id="g1" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect x="160" y="264" width="140" height="16" rx="8" fill="var(--stand)"/>
+<path d="M222 100 L238 100 L248 266 L212 266 Z" fill="var(--stand)"/>
+<g id="beam" style="transform-origin:230px 92px"><rect x="75" y="86" width="310" height="12" rx="6" fill="var(--beam)"/></g>
+<circle cx="230" cy="92" r="11" fill="var(--beam)" stroke="var(--stand)" stroke-width="3"/>
+<g id="panL" class="pan"></g><g id="panR" class="pan"></g></svg>
+<div class="statusl" id="stl" aria-live="polite"></div></div>
+<div id="bot"></div>
+<div id="live" class="msg in" hidden></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var COL=['#2f80ed','#f2994a','#27ae60','#eb5757','#9b51e0','#00a6a6'],CAP=10;
+function fx(n,c){return{k:'fix',n:n,n0:n,c:c||0}}
+function qq(c){return{k:'q',n:0,n0:0,c:c==null?1:c}}
+function fr(n,c){return{k:'free',n:n,n0:n,c:c==null?1:c}}
+function ad(g,c){return{k:'add',n:0,n0:0,g:g,c:c==null?1:c}}
+function tk(g,n){return{k:'take',n:n||0,n0:n||0,g:g,c:-1}}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+
+/* ---------- soal ---------- */
+var T1=[
+function(){return{kind:'choice',story:'Lihat timbangannya baik-baik.',L:[fx(4)],R:[fx(4,1)],q:'Timbangan ini bagaimana?',o:['Seimbang','Miring ke kiri','Miring ke kanan'],a:0,e:'Kiri dan kanan sama banyak (4 dan 4), jadi timbangan seimbang.'}},
+function(){return{kind:'choice',story:'Sekarang kiri dan kanan berbeda.',L:[fx(5)],R:[fx(2,1)],q:'Piring mana yang turun?',o:['Piring kiri','Piring kanan'],a:0,e:'Kiri ada 5, kanan ada 2. Yang lebih banyak lebih berat, jadi turun.'}},
+function(){return{kind:'bal',story:'Di kiri ada 3 kelereng. Taruh kelereng di piring kanan sampai timbangan seimbang.',L:[fx(3)],R:[fr(0,1)],ask:{t:'sum',side:'R'},e:'Kiri 3 dan kanan 3: sama banyak, jadi seimbang.'}},
+function(){return{kind:'bal',tag:'Tantangan terbuka',story:'Buat timbangan seimbang dengan kelerengmu sendiri. Cari 2 cara yang berbeda.',L:[fr(0,0)],R:[fr(0,1)],goal:2,ok:function(d){return tot(d.L)<1?'Taruh paling sedikit 1 kelereng.':null},e:'Banyak cara yang benar. Yang penting kiri dan kanan sama banyak.'}},
+function(){return{kind:'choice',story:'Timbangan ini belum seimbang.',L:[fx(2)],R:[fx(5,1)],q:'Supaya seimbang, apa yang harus dilakukan?',o:['Tambah kelereng di kiri','Tambah kelereng di kanan','Tidak perlu apa-apa'],a:0,e:'Kiri baru 2, kanan 5. Tambah 3 kelereng di kiri, jadi sama-sama 5.'}}];
+var T2=[
+function(){return{kind:'act',story:'Tambahkan 2 kelereng ke piring kiri.',L:[fx(3),ad(2,1)],R:[fx(3,2)],eqOnly:'L',pre:{q:'Kalau kelereng ditambah ke piring kiri, piring kiri akan ...',o:['naik','turun','tetap'],a:1,e:'Lebih banyak berarti lebih berat, jadi turun.'},ask:{t:'sum',side:'L'},e:'3 ditambah 2 jadi 5. Menambah membuat jumlahnya bertambah.'}},
+function(){return{kind:'act',story:'Tambahkan 3 kelereng ke piring kiri.',L:[fx(4),ad(3,1)],R:[fx(4,2)],eqOnly:'L',ask:{t:'sum',side:'L'},e:'4 ditambah 3 jadi 7.'}},
+function(){return{kind:'act',story:'Ambil 2 kelereng dari piring kanan.',L:[fx(5)],R:[fx(5,2),tk(2)],eqOnly:'R',pre:{q:'Kalau kelereng diambil dari piring kanan, piring kanan akan ...',o:['naik','turun','tetap'],a:0,e:'Lebih sedikit berarti lebih ringan, jadi naik.'},ask:{t:'sum',side:'R'},e:'5 diambil 2 tersisa 3. Mengambil membuat jumlahnya berkurang.'}},
+function(){return{kind:'act',story:'Ambil 4 kelereng dari piring kanan.',L:[fx(6)],R:[fx(6,2),tk(4)],eqOnly:'R',ask:{t:'sum',side:'R'},e:'6 diambil 4 tersisa 2.'}},
+function(){return{kind:'choice',story:'Dari 5 kelereng, aku mengambil 3. Tersisa 2.',L:[fx(5),tk(3,3)],R:[fx(2,2)],eqText:'5 ▢ 3 = 2',q:'Tanda apa yang cocok pada kotak?',o:['+ (tambah)','− (kurang)'],a:1,e:'Kelereng diambil, jadi memakai tanda kurang: 5 − 3 = 2.'}}];
+var T3=[
+function(){return{kind:'choice',story:'Kiri 3 + 2, kanan 5.',L:[fx(3),fx(2,2)],R:[fx(5,1)],sign:'=',q:'Apa arti tanda = pada 3 + 2 = 5?',o:['Tulis jawabannya di sini','Kiri dan kanan seimbang, sama banyak','Tambahkan semua angkanya'],a:1,e:'Tanda = berarti sisi kiri dan sisi kanan sama banyak, seperti timbangan seimbang.'}},
+function(){return{kind:'choice',story:'Periksa kalimat ini dengan timbangan.',L:[fx(4),fx(1,2)],R:[fx(6,1)],sign:'=',q:'Kalimat 4 + 1 = 6. Benar atau salah?',o:['Benar','Salah'],a:1,e:'Kiri 4 + 1 = 5, kanan 6. Timbangan miring, jadi kalimat itu salah.'}},
+function(){return{kind:'choice',story:'Kalimat ini tidak memakai tambah.',L:[fx(4)],R:[fx(4,1)],sign:'=',q:'Kalimat 4 = 4. Benar atau salah?',o:['Benar','Salah'],a:0,e:'Kiri dan kanan sama banyak, jadi benar.'}},
+function(){return{kind:'bal',tag:'Tantangan terbuka',story:'Kanan ada 6 kelereng. Bagi kelereng ke dua piring kecil di kiri supaya seimbang. Cari 3 cara berbeda.',L:[qq(1),qq(4)],R:[fx(6)],goal:3,sort:1,e:'Ada beberapa cara yang benar. Semuanya sama dengan 6.'}},
+function(){return{kind:'bal',tag:'Tantangan non-rutin',story:'Kiri ada 6 kelereng, kanan ada 2. Pindahkan kelereng dari kiri ke kanan sampai seimbang. Boleh coba-coba.',L:[fr(6,0)],R:[fr(2,1)],move:1,ask:{t:'moved'},e:'Dipindah 2: kiri jadi 4 dan kanan jadi 4.'}}];
+var T4=[
+function(){return{kind:'bal',story:'Cari bilangan yang hilang. Taruh kelereng di piring kiri sampai seimbang.',L:[qq(1),fx(3)],R:[fx(4,2)],e:'Kiri harus sama dengan 4, jadi 1 + 3 = 4.'}},
+function(){return{kind:'bal',story:'Cari bilangan yang hilang.',L:[fx(2),qq(1)],R:[fx(5,2)],e:'2 + 3 = 5.'}},
+function(){return{kind:'bal',story:'Cari bilangan yang hilang.',L:[qq(1),fx(4)],R:[fx(7,2)],e:'3 + 4 = 7.'}},
+function(){return{kind:'bal',tag:'Tantangan terbuka',story:'Isi dua kotak supaya timbangan seimbang. Cari 3 cara berbeda. Boleh memakai 0.',L:[qq(1),qq(4)],R:[fx(5,2)],goal:3,sort:1,e:'Semua pasangan itu jumlahnya 5.'}},
+function(){return{kind:'bal',tag:'Tantangan non-rutin',story:'Dina menulis 3 + 2 = 5 + 1 dan bilang itu benar. Periksa dengan timbangan. Tambah atau ambil kelereng supaya benar. Cari 2 cara.',L:[fr(3,0),fr(2,2)],R:[fr(5,1),fr(1,4)],goal:2,e:'Ada lebih dari satu cara memperbaiki kalimat Dina.'}}];
+var T5=[
+function(){return{kind:'bal',story:'Kedua sisi punya kelereng tetap. Isi kotak di kiri supaya seimbang.',L:[qq(1),fx(3)],R:[fx(2,2),fx(5,3)],e:'Kanan 2 + 5 = 7. Kiri: 4 + 3 = 7.'}},
+function(){return{kind:'bal',story:'Isi kotak di kiri supaya seimbang.',L:[fx(2),qq(1)],R:[fx(4,2),fx(3,3)],e:'Kanan 4 + 3 = 7. Kiri: 2 + 5 = 7.'}},
+function(){return{kind:'bal',story:'Isi kotak di kiri supaya seimbang.',L:[qq(1),fx(1)],R:[fx(3,2),fx(3,3)],e:'Kanan 3 + 3 = 6. Kiri: 5 + 1 = 6.'}},
+function(){return{kind:'bal',tag:'Tantangan terbuka',story:'Kotak ada di kiri dan di kanan. Isi keduanya supaya seimbang. Cari 3 cara berbeda.',L:[qq(1),fx(3)],R:[qq(4),fx(2,2)],goal:3,e:'Kotak kanan selalu lebih besar 1 dari kotak kiri.'}},
+function(){return{kind:'bal',tag:'Tantangan non-rutin',story:'Dua kantong berisi kelereng sama banyak. Kantong + kantong seimbang dengan 6 kelereng. Berapa isi tiap kantong?',L:[qq(1),qq(1)],R:[fx(6,2)],ok:function(d){return d.L[0].n!==d.L[1].n?'Isi kedua kantong harus sama banyak. Coba lagi.':null},e:'3 + 3 = 6, jadi tiap kantong berisi 3.'}}];
+var ST=[
+{id:1,name:'Kenalan dengan timbangan',goal:'Mengenal seimbang dan miring.',t:T1},
+{id:2,name:'Menambah dan mengambil',goal:'Makna + dan −: menambah, mengambil.',t:T2},
+{id:3,name:'Tanda sama dengan',goal:'Tanda = berarti seimbang.',t:T3},
+{id:4,name:'Bilangan yang hilang',goal:'Mencari kotak kosong: ▢ + 3 = 4.',t:T4},
+{id:5,name:'Dua sisi belum lengkap',goal:'Menyeimbangkan ▢ + 3 = ▢ + 2.',t:T5}];
+function genPed(i){
+  if(i<2){var a=rnd(1,5),n=rnd(a+1,9);return{kind:'bal',tag:'Pesanan pelanggan',story:'Pelanggan memesan timbangan seimbang. Isi kotak yang kosong.',L:[qq(1),fx(a)],R:[fx(n,2)],e:'Pesanan selesai.'}}
+  if(i<4){var a=rnd(1,4),b=rnd(1,4),c=rnd(1,5);if(b+c<=a){c=a-b+1+rnd(0,2)}return{kind:'bal',tag:'Pesanan pelanggan',story:'Pelanggan memesan timbangan seimbang. Isi kotak yang kosong.',L:[qq(1),fx(a)],R:[fx(b,2),fx(c,3)],e:'Pesanan selesai.'}}
+  var n=rnd(6,9);return{kind:'bal',tag:'Pesanan istimewa',story:'Pelanggan minta dua piring kecil di kiri. Cari 2 cara berbeda.',L:[qq(1),qq(4)],R:[fx(n,2)],goal:2,sort:1,e:'Pesanan selesai.'}
+}
+function genCari(){var n=rnd(5,8);return{kind:'bal',tag:'Tantangan terbuka',finish:1,story:'Kanan ada '+n+' kelereng. Cari sebanyak-banyaknya cara membagi kelereng ke dua piring kecil di kiri.',L:[qq(1),qq(4)],R:[fx(n,2)],goal:Math.floor(n/2)+1,sort:1,e:'Kamu menemukan semua cara.'}}
+function genFree(){return{kind:'sandbox',story:'Taruh dan ambil kelereng di piring mana saja. Lihat apa yang terjadi pada timbangan.',L:[fr(0,0)],R:[fr(0,1)]}}
+
+/* ---------- state ---------- */
+var S=null,route='cover',P=load();
+function load(){try{var o=JSON.parse(localStorage.getItem('neraca1'));if(o&&o.s)return o}catch(e){}return{s:{},g:{}}}
+function save(){try{localStorage.setItem('neraca1',JSON.stringify(P))}catch(e){}}
+function stars(n){var s='';for(var i=1;i<=3;i++)s+=i<=n?'★':'☆';return s}
+function tot(a){var t=0;a.forEach(function(g){t+=g.k==='take'?-g.n:g.n});return t}
+function goalsOk(d){var ok=true;['L','R'].forEach(function(s){d[s].forEach(function(g){if((g.k==='add'||g.k==='take')&&g.n!==g.g)ok=false})});return ok}
+function isBal(d){return tot(d.L)===tot(d.R)}
+function ready(d){if(d.kind==='sandbox'||d.kind==='choice')return false;if(d.kind==='act')return goalsOk(d);return isBal(d)&&goalsOk(d)}
+function keyOf(d){var k=[];['L','R'].forEach(function(s){var a=[];d[s].forEach(function(g){if(g.k==='q'||g.k==='free')a.push(g.n)});if(d.sort)a.sort(function(x,y){return x-y});k.push(a.join(','))});return k.join('|')}
+function hasAsk(d){if(d.ask)return true;var q=false;['L','R'].forEach(function(s){d[s].forEach(function(g){if(g.k==='q')q=true})});return q}
+function mkState(d){return{d:d,errs:0,found:[],msg:'',mt:'',wi:0,asks:[],tried:{},counted:false,ph:d.kind==='choice'?'choice':(d.pre?'pre':'work')}}
+function part(g,rev){if(g.k==='q')return rev?g.n:'▢';if(g.k==='add'||g.k==='take')return g.g;return g.n}
+function exprSide(arr,rev){var s='';arr.forEach(function(g,i){var p=part(g,rev);if(i===0)s+=p;else s+=(g.k==='take'?' − ':' + ')+p});return s}
+function eqStr(d,rev){if(d.eqOnly)return exprSide(d[d.eqOnly],rev)+' = '+(rev?tot(d[d.eqOnly]):'▢');return exprSide(d.L,rev)+' = '+exprSide(d.R,rev)}
+function status(d){var l=tot(d.L),r=tot(d.R);return l===r?'Timbangan seimbang: kiri dan kanan sama berat.':(l>r?'Piring kiri lebih berat, jadi turun.':'Piring kanan lebih berat, jadi turun.')}
+
+/* ---------- timbangan ---------- */
+function drawScale(T){
+  var d=T.d,l=tot(d.L),r=tot(d.R),rot=-Math.max(-16,Math.min(16,(l-r)*4)),th=rot*Math.PI/180;
+  $('beam').style.transform='rotate('+rot+'deg)';
+  var lx=230-155*Math.cos(th),ly=92-155*Math.sin(th),rx=230+155*Math.cos(th),ry=92+155*Math.sin(th);
+  var pl=$('panL'),pr=$('panR');
+  pl.style.transform='translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px)';
+  pr.style.transform='translate('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px)';
+  pl.innerHTML=panHTML('L',T);pr.innerHTML=panHTML('R',T);
+  $('stl').textContent=status(d);
+}
+function panHTML(s,T){
+  var d=T.d,arr=d[s],list=[],take=0;
+  arr.forEach(function(g,gi){if(g.k==='take'){take+=g.n;return}for(var i=0;i<g.n;i++)list.push({c:g.c,g:gi,k:g.k})});
+  var gh=take>0?list.splice(Math.max(0,list.length-take)):[];
+  var h='<line x1="0" y1="0" x2="-60" y2="54" stroke="var(--str)" stroke-width="2"/><line x1="0" y1="0" x2="60" y2="54" stroke="var(--str)" stroke-width="2"/>';
+  h+='<path d="M-68 54 L68 54 Q62 84 0 84 Q-62 84 -68 54Z" fill="var(--bowl)" stroke="var(--beam)" stroke-width="2"/>';
+  list.forEach(function(m,i){
+    var x=((i%5)-2)*24,y=44-Math.floor(i/5)*24,tap='';
+    if(T.ph==='work'){if(d.move)tap=' data-a="grp" data-s="'+s+'" data-g="0" data-o="mv"';else if(m.k==='q'||m.k==='free'||m.k==='add')tap=' data-a="grp" data-s="'+s+'" data-g="'+m.g+'" data-o="-"'}
+    h+='<g class="mb'+(tap?' tap':'')+'"'+tap+'><circle cx="'+x+'" cy="'+y+'" r="10.5" fill="'+COL[m.c]+'" stroke="#0004"/><circle cx="'+x+'" cy="'+y+'" r="10.5" fill="url(#g1)"/></g>';
+  });
+  h+='<text class="lbl" x="0" y="106">'+(s==='L'?'Kiri':'Kanan')+'</text>';
+  gh.forEach(function(m,i){h+='<circle class="gh" cx="'+((i-(gh.length-1)/2)*22)+'" cy="124" r="8"/>'});
+  if(gh.length)h+='<text class="lbl" x="0" y="146" style="font-size:11px">diambil</text>';
+  return h;
+}
+
+/* ---------- tampilan ---------- */
+function setRoute(r){route=r;S=null;stopSc();render()}
+function stopSc(){$('sc').hidden=true;$('top').innerHTML='';$('bot').innerHTML=''}
+function render(){
+  document.querySelectorAll('.nb').forEach(function(b){b.setAttribute('aria-current',b.dataset.v===route?'page':'false')});
+  document.querySelector('.top').hidden=(route==='cover');
+  if(route==='cover'){stopSc();$('top').innerHTML=coverHTML();return}
+  if(route==='home'&&!S){stopSc();$('top').innerHTML=homeHTML();return}
+  if(route==='guru'){stopSc();$('top').innerHTML=guruHTML();return}
+  if(S&&S.view==='sum'){stopSc();$('top').innerHTML=sumHTML();return}
+  if(S)renderTask();
+}
+function coverHTML(){
+  function m(x,y,c){return '<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+c+'" stroke="#0004"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="url(#g1)"/>'}
+  function pan(x,c,n){var h='<g transform="translate('+x+',92)"><line x1="0" y1="0" x2="-60" y2="54" stroke="var(--str)" stroke-width="2"/><line x1="0" y1="0" x2="60" y2="54" stroke="var(--str)" stroke-width="2"/><path d="M-68 54 L68 54 Q62 84 0 84 Q-62 84 -68 54Z" fill="var(--bowl)" stroke="var(--beam)" stroke-width="2"/>';
+    for(var i=0;i<n;i++)h+=m((i%5-2)*24,44-Math.floor(i/5)*24,c);return h+'</g>'}
+  var svg='<svg viewBox="0 0 460 290" aria-hidden="true"><rect x="160" y="264" width="140" height="16" rx="8" fill="var(--stand)"/><path d="M222 100 L238 100 L248 266 L212 266 Z" fill="var(--stand)"/><rect x="75" y="86" width="310" height="12" rx="6" fill="var(--beam)"/><circle cx="230" cy="92" r="11" fill="var(--beam)" stroke="var(--stand)" stroke-width="3"/>'+pan(75,COL[0],4)+pan(385,COL[1],4)+'</svg>';
+  return '<div class="cover"><span class="kls">Matematika · Kelas 1 SD/MI</span><h1>Neraca Ajaib</h1><p class="sub">Belajar tambah, kurang, dan tanda sama dengan memakai timbangan dan kelereng</p>'+svg+
+    '<button class="btn" data-a="go" data-v="home" style="font-size:1.2rem;padding:14px 36px">Mulai</button>'+
+    '<p class="by">Media pembelajaran Aljabar · TP 1.6 dan 1.7<b>Erni Sulistiawati</b></p></div>';
+}
+function homeHTML(){
+  var h='<div class="hero"><h1>Neraca Ajaib</h1><p>Belajar tambah (+), kurang (−), dan sama dengan (=) memakai timbangan dan kelereng. Kamu menaruh, mengambil, dan memindahkan kelereng sendiri, lalu melihat apa yang terjadi.</p><p><b>Kelas 1 SD/MI · Aljabar · TP 1.6 dan 1.7</b></p></div>';
+  h+='<div class="sec"><h2>Pilih tahap</h2></div><div class="grid">';
+  ST.forEach(function(s){h+='<button class="cd" data-a="st" data-v="'+s.id+'"><span class="n">Tahap '+s.id+'</span><h3>'+s.name+'</h3><span class="sm">'+s.goal+'</span><span class="st" aria-label="'+(P.s[s.id]||0)+' dari 3 bintang">'+stars(P.s[s.id]||0)+'</span></button>'});
+  h+='</div><div class="sec"><h2>Main</h2></div><div class="grid">';
+  h+='<button class="cd" data-a="gm" data-v="free"><span class="n">Bebas</span><h3>Main timbangan</h3><span class="sm">Coba apa saja dengan kelereng.</span></button>';
+  h+='<button class="cd" data-a="gm" data-v="ped"><span class="n">Permainan</span><h3>Pedagang Kelereng</h3><span class="sm">Layani pesanan pelanggan sampai seimbang.</span><span class="st">'+stars(P.g.ped||0)+'</span></button>';
+  h+='<button class="cd" data-a="gm" data-v="cari"><span class="n">Permainan</span><h3>Cari Sebanyak-banyaknya</h3><span class="sm">Temukan semua cara membuat seimbang.</span><span class="st">'+stars(P.g.cari||0)+'</span></button></div>';
+  return h+'<p class="sm" style="color:var(--mut)">Disusun oleh Erni Sulistiawati.</p>';
+}
+function guruHTML(){
+  return '<div class="guru"><h2>Untuk guru</h2><p>Media ini mengajarkan makna +, −, dan = lewat timbangan. Anak memulai dari benda konkret, baru menulis kalimat matematika setelah timbangan seimbang.</p>'+
+  '<h3>Capaian yang dituju (Kurikulum Merdeka, Fase A, Aljabar)</h3><ul><li><b>TP 1.6:</b> memahami makna lambang +, −, dan = sebagai keseimbangan antara sisi kiri dan kanan.</li><li><b>TP 1.7:</b> memecahkan persoalan sederhana seperti 1 + 3 = ...; ... + 3 = 4; ... + 3 = ... + 2.</li></ul>'+
+  '<h3>Tahap dan indikator</h3><div class="tw"><table><tr><th>Tahap</th><th>Yang dilakukan anak</th><th>Indikator</th></tr><tr><td>1</td><td>Membandingkan dua piring, menyeimbangkan</td><td>Membedakan seimbang dan miring</td></tr><tr><td>2</td><td>Menambah dan mengambil kelereng</td><td>Menunjukkan makna + dan −</td></tr><tr><td>3</td><td>Membaca kalimat dari timbangan</td><td>Menjelaskan tanda = sebagai seimbang</td></tr><tr><td>4</td><td>Mengisi kotak kosong: ▢ + 3 = 4</td><td>Menentukan bilangan yang hilang</td></tr><tr><td>5</td><td>Mengisi dua sisi: ▢ + 3 = ▢ + 2</td><td>Menyeimbangkan dua sisi yang belum lengkap</td></tr></table></div>'+
+  '<h3>Soal terbuka dan non-rutin</h3><ul><li><b>Terbuka (jawaban benar lebih dari satu):</b> tahap 1, 3, 4, dan 5. Media tidak memakai kunci tunggal. Timbangan yang memeriksa, dan hasil yang sudah ditemukan dicatat.</li><li><b>Non-rutin:</b> memindahkan kelereng (tahap 3), memperbaiki kalimat Dina (tahap 4), dan dua kantong yang sama isinya (tahap 5). Tidak ada langkah tetap, jadi anak mencoba dan menguji.</li></ul>'+
+  '<h3>Pertanyaan pemantik</h3><ul><li>Apa yang terjadi kalau satu kelereng ditambah di kiri?</li><li>Mengapa timbangannya seimbang?</li><li>Adakah cara lain? Mengapa jawabanmu berbeda dari temanmu, tetapi sama-sama benar?</li></ul>'+
+  '<h3>Cara memakai</h3><ul><li>Anak mengerjakan sendiri, guru berkeliling dan bertanya. Pendamping tidak memberi jawaban.</li><li>Kertas untuk mencoret boleh dipakai. Angka baru dituliskan setelah timbangan seimbang.</li><li>Bintang diberikan untuk tugas yang benar pada percobaan pertama.</li></ul>'+
+  '<h3>Rujukan</h3><ul><li>Carpenter, T. P., Franke, M. L., &amp; Levi, L. (2003). <i>Thinking Mathematically</i>. Heinemann.</li><li>Knuth, E. J., Stephens, A. C., McNeil, N. M., &amp; Alibali, M. W. (2006). Does understanding the equal sign matter? <i>Journal for Research in Mathematics Education, 37</i>(4), 297-312.</li><li>Ramadhani, D., &amp; Nuryanis. (2017). Analisis kemampuan berpikir kreatif matematis siswa SD dalam menyelesaikan open-ended problem. <i>JPSD, 4</i>(2).</li></ul>'+
+  '<h3>Catatan pengembangan</h3><p>Disusun oleh Erni Sulistiawati untuk Pengembangan Pembelajaran Matematika SD/MI.</p></div>';
+}
+function sumHTML(){
+  var s=S.stars,h='<div class="serve"><h2>Selesai!</h2><div class="big" aria-label="'+s+' dari 3 bintang">'+stars(s)+'</div><p>'+S.sumTxt+'</p><div class="row" style="justify-content:center"><button class="btn" data-a="again">Main lagi</button>';
+  if(S.kind==='st'&&S.id<5)h+='<button class="btn ghost" data-a="st" data-v="'+(S.id+1)+'">Tahap berikutnya</button>';
+  return h+'<button class="btn ghost" data-a="go" data-v="home">Beranda</button></div></div>';
+}
+var CONC={
+1:'Seimbang artinya kedua piring sama berat, jadi kiri dan kanan sama banyak. Piring yang kelerengnya lebih banyak lebih berat, jadi turun.',
+3:'Tanda sama dengan (=) artinya sisi kiri dan sisi kanan sama banyak, seperti timbangan yang seimbang. Tanda = bukan perintah "tulis jawabannya".',
+4:'Bilangan yang hilang adalah banyak kelereng yang harus ditaruh supaya kiri dan kanan sama banyak. Contoh: ▢ + 3 = 4 artinya kotak ditambah 3 harus sama dengan 4.',
+5:'Kedua sisi boleh punya bagian yang belum diketahui. Yang penting jumlah kiri sama dengan jumlah kanan (tanda =), jadi bisa ada beberapa pasangan yang cocok.',
+add:'Tambah (+) artinya menambah kelereng. Jumlahnya jadi lebih banyak, jadi piring yang ditambah lebih berat.',
+take:'Kurang (−) artinya mengambil kelereng. Jumlahnya jadi lebih sedikit, jadi piring yang diambil lebih ringan.'};
+function concept(T){
+  var d=T.d,c=d.c;
+  if(!c){
+    var id=S.kind==='st'?S.id:(S.kind==='ped'?4:(S.kind==='cari'?3:1));
+    if(id===2){var a=[],k=[];['L','R'].forEach(function(s){d[s].forEach(function(g){if(g.k==='add')a=1;if(g.k==='take')k=1})});c=(a===1?CONC.add:'')+(a===1&&k===1?' ':'')+(k===1?CONC.take:'');if(!c)c=CONC.add+' '+CONC.take}
+    else c=CONC[id];
+    if(S.kind==='ped')c=CONC[3]+' '+CONC[4];
+  }
+  if(d.tag==='Tantangan terbuka'||d.tag==='Pesanan istimewa')c+=' Soal ini punya lebih dari satu jawaban benar.';
+  if(d.tag==='Tantangan non-rutin')c+=' Soal ini tidak punya langkah tetap: coba dulu, lalu uji dengan timbangan.';
+  return c;
+}
+function title(){
+  if(S.kind==='st')return'Tahap '+S.id+': '+ST[S.id-1].name;
+  if(S.kind==='ped')return'Pedagang Kelereng';if(S.kind==='cari')return'Cari Sebanyak-banyaknya';return'Main timbangan';
+}
+function barHTML(T){
+  var d=T.d;if(d.kind==='sandbox')return'';
+  var rev=(T.ph==='done'||T.ph==='more');
+  if(d.eqText)return'<div class="eq eqt">'+d.eqText+'</div>';
+  if(d.eqOnly){var s=d.eqOnly;return'<div class="eq"><span>'+exprSide(d[s],rev)+'</span><span class="sg on">=</span><span class="ans">'+(rev?tot(d[s]):'▢')+'</span></div>'}
+  var b=isBal(d)&&goalsOk(d),sg=d.sign||(b?'=':'?');
+  return'<div class="eq"><span>'+exprSide(d.L,rev)+'</span><span class="sg'+((d.sign||b)?' on':'')+'">'+sg+'</span><span>'+exprSide(d.R,rev)+'</span></div>';
+}
+function ctrlHTML(T){
+  var d=T.d,h='<div class="ctl">';
+  ['L','R'].forEach(function(s){
+    var arr=d[s],nm=s==='L'?'kiri':'kanan';
+    h+='<div class="side"><b>Piring '+nm+'</b>';
+    if(d.move){h+='<button class="mv" data-a="grp" data-s="'+s+'" data-g="0" data-o="mv"'+(arr[0].n<1||d[s==='L'?'R':'L'][0].n>=CAP?' disabled':'')+'>'+(s==='L'?'Pindah 1 ke kanan ➜':'⬅ Pindah 1 ke kiri')+'</button></div>';return}
+    var any=false;
+    arr.forEach(function(g,gi){
+      if(g.k==='fix')return;any=true;
+      var lb=g.k==='add'?'tambah':(g.k==='take'?'ambil':(g.k==='q'?'isi kotak ▢':'kelereng'));
+      var plusOff=(g.k==='add'||g.k==='take')?(g.n>=g.g||(g.k==='take'&&tot(arr)<1)||(g.k==='add'&&tot(arr)>=CAP)):tot(arr)>=CAP;
+      h+='<div class="chip"><span class="dot" style="background:'+(g.c>=0?COL[g.c]:'transparent')+';'+(g.c<0?'border-style:dashed':'')+'"></span><span class="lb">'+lb+'</span>'+
+        '<button class="rb" data-a="grp" data-s="'+s+'" data-g="'+gi+'" data-o="-" aria-label="Kurangi, piring '+nm+'"'+(g.n<1?' disabled':'')+'>−</button>'+
+        '<button class="rb" data-a="grp" data-s="'+s+'" data-g="'+gi+'" data-o="+" aria-label="Tambah, piring '+nm+'"'+(plusOff?' disabled':'')+'>+</button></div>';
+    });
+    if(!any)h+='<p class="lb" style="margin:6px 0">Kelereng tetap.</p>';
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function foundHTML(T){
+  if(!T.d.goal)return'';
+  var h='<p class="lb" style="margin:6px 0 0">Cara yang sudah ditemukan: '+T.found.length+' dari '+T.d.goal+(T.d.finish?' (ada yang belum?)':'')+'</p><div class="found">';
+  T.found.forEach(function(f){h+='<span>'+f.label+'</span>'});return h+'</div>';
+}
+function renderTask(){
+  var T=S.T,d=T.d;drawScale(T);$('sc').hidden=false;
+  var top='<div class="hud"><span>'+title()+'</span>'+(S.kind==='free'?'':'<span>Tugas '+(S.i+1)+' dari '+S.tasks.length+' · Benar di percobaan pertama: '+S.first+'</span>')+'</div>';
+  if(d.tag)top+='<span class="tag'+(d.tag.indexOf('non')>=0?' nr':'')+'">'+d.tag+'</span>';
+  top+='<p class="story">'+d.story+'</p>'+barHTML(T);
+  if(T.ph!=='choice'&&T.ph!=='pre')top+='<div class="note"><b>Ingat:</b> '+concept(T)+'</div>';
+  $('top').innerHTML=top;
+  var h='',m=T.msg?'<div class="msg '+(T.mt||'in')+'" role="status">'+T.msg+'</div>':'';
+  if(T.ph==='pre'||T.ph==='choice'){
+    var q=T.ph==='pre'?d.pre:d;h+='<div class="qs">'+q.q+'</div><div class="opts">';
+    q.o.forEach(function(o,i){h+='<button class="op" data-a="opt" data-v="'+i+'"'+(T.tried[i]?' disabled':'')+'>'+o+'</button>'});
+    h+='</div>'+m;
+  }else if(T.ph==='work'){
+    h+=ctrlHTML(T)+m;
+    if(ready(d)){h+='<div class="msg ok" role="status">'+(d.kind==='act'?'Sudah!':'Timbangannya seimbang!')+'</div><div class="row"><button class="btn" data-a="proc">'+(hasAsk(d)?'Tulis angkanya':'Selesai')+'</button></div>'}
+    if(d.finish&&T.found.length)h+='<div class="row"><button class="btn ghost" data-a="fin">Selesai mencari</button></div>';
+    h+=foundHTML(T);
+    if(S.kind==='free')h+='<div class="row"><button class="btn ghost" data-a="go" data-v="home">Kembali ke beranda</button></div>';
+  }else if(T.ph==='write'){
+    var a=T.asks[T.wi];h+='<div class="qs">'+a.tx+'</div><div class="pad">';
+    for(var i=0;i<=10;i++)h+='<button data-a="pad" data-v="'+i+'" aria-label="'+i+'">'+i+'</button>';
+    h+='</div>'+m;
+  }else if(T.ph==='more'){
+    h+='<div class="msg ok">Bagus! Satu cara ditemukan. Cari cara yang lain.</div>'+foundHTML(T)+'<div class="row"><button class="btn" data-a="again2">Cari cara lain</button>'+(d.finish?'<button class="btn ghost" data-a="fin">Selesai mencari</button>':'')+'</div>';
+  }else if(T.ph==='done'){
+    h+='<div class="msg ok" role="status">Hebat! '+(d.e||'')+'</div>'+foundHTML(T);
+    h+='<div class="row"><button class="btn" data-a="next">'+(S.i>=S.tasks.length-1?'Lihat hasil':'Tugas berikutnya')+'</button></div>';
+  }
+  h+='<div class="row"><button class="btn ghost sm" data-a="go" data-v="home">Keluar ke beranda</button></div>';
+  if(S.kind==='free')h=h.replace(/<div class="row"><button class="btn ghost sm"[^]*?<\/div>$/,'');
+  $('bot').innerHTML=h;
+}
+
+/* ---------- aksi ---------- */
+function startSes(kind,id){
+  route='home';var tasks;
+  if(kind==='st')tasks=ST[id-1].t.map(function(f){return f()});
+  else if(kind==='ped'){tasks=[];for(var i=0;i<5;i++)tasks.push(genPed(i))}
+  else if(kind==='cari')tasks=[genCari()];else tasks=[genFree()];
+  S={kind:kind,id:id,tasks:tasks,i:0,first:0,view:'task',T:mkState(tasks[0])};render();window.scrollTo(0,0);
+}
+function opt(i){
+  var T=S.T,d=T.d,q=T.ph==='pre'?d.pre:d;
+  if(i===q.a){T.tried={};T.msg=q.e||'';T.mt='ok';if(T.ph==='pre'){T.ph='work';T.msg='Benar! '+q.e+' Sekarang coba sendiri.'}else{T.ph='done';T.msg=''}}
+  else{T.errs++;T.tried[i]=1;T.msg='Belum tepat. Lihat timbangannya lagi, lalu coba pilihan lain.';T.mt='bad'}
+  render();
+}
+function grp(s,gi,o){
+  var T=S.T,d=T.d;if(T.ph!=='work')return;T.msg='';var arr=d[s],g=arr[gi];
+  if(o==='mv'){var to=d[s==='L'?'R':'L'][0],from=arr[0];if(from.n>0&&to.n<CAP){from.n--;to.n++}}
+  else if(o==='+'){
+    if(g.k==='add'||g.k==='take'){if(g.n<g.g&&(g.k==='take'?tot(arr)>0:tot(arr)<CAP))g.n++}
+    else if(tot(arr)<CAP)g.n++;
+  }else if(g.n>0)g.n--;
+  render();
+}
+function buildAsks(T){
+  var d=T.d,a=[];
+  if(d.ask&&d.ask.t==='sum'){var s=d.ask.side;a.push({tx:'Sekarang ada berapa kelereng di piring '+(s==='L'?'kiri':'kanan')+'?',ans:tot(d[s])})}
+  else if(d.ask&&d.ask.t==='moved'){a.push({tx:'Berapa kelereng yang kamu pindahkan?',ans:Math.abs(d.L[0].n0-d.L[0].n)})}
+  else{var qs=[];['L','R'].forEach(function(s){d[s].forEach(function(g){if(g.k==='q')qs.push(g)})});qs.forEach(function(g,i){a.push({tx:qs.length===1?'Tulis bilangan yang hilang di ▢.':'Tulis bilangan untuk ▢ yang ke-'+(i+1)+'.',ans:g.n})})}
+  return a;
+}
+function proc(){
+  var T=S.T,d=T.d;if(T.ph!=='work'||!ready(d))return;
+  if(d.ok){var m=d.ok(d,T);if(m){T.msg=m;T.mt='bad';render();return}}
+  if(d.goal){var k=keyOf(d);for(var i=0;i<T.found.length;i++)if(T.found[i].key===k){T.msg='Cara ini sudah kamu temukan. Coba cara lain!';T.mt='bad';render();return}}
+  T.asks=buildAsks(T);T.msg='';
+  if(T.asks.length){T.ph='write';T.wi=0}else solved(T);
+  render();
+}
+function solved(T){
+  var d=T.d;T.msg='';
+  if(d.goal){T.found.push({key:keyOf(d),label:eqStr(d,true)});T.ph=T.found.length>=d.goal?'done':'more'}else T.ph='done';
+}
+function pad(n){
+  var T=S.T,a=T.asks[T.wi];
+  if(n===a.ans){T.wi++;T.msg='';if(T.wi>=T.asks.length)solved(T);else{T.msg='Benar! Lanjut.';T.mt='ok'}}
+  else{T.errs++;T.msg='Belum tepat. Hitung kelereng di piring dulu.';T.mt='bad'}
+  render();
+}
+function again2(){
+  var T=S.T;T.d.L.concat(T.d.R).forEach(function(g){g.n=g.n0});T.ph='work';T.msg='';render();
+}
+function next(){
+  var T=S.T;if(!T.counted){T.counted=true;if(T.errs===0)S.first++}
+  S.i++;if(S.i>=S.tasks.length){finish();return}
+  S.T=mkState(S.tasks[S.i]);render();window.scrollTo(0,0);
+}
+function finish(){
+  var T=S.T;
+  if(S.kind==='cari'){var r=T.found.length/T.d.goal;S.stars=!T.found.length?1:(r>=1?3:(r>=0.6?2:1));S.sumTxt='Kamu menemukan '+T.found.length+' dari '+T.d.goal+' cara.';if(S.stars>(P.g.cari||0))P.g.cari=S.stars}
+  else{S.stars=S.first===5?3:(S.first>=3?2:1);S.sumTxt=S.first+' dari 5 tugas benar pada percobaan pertama.';
+    if(S.kind==='st'){if(S.stars>(P.s[S.id]||0))P.s[S.id]=S.stars}else if(S.kind==='ped'){if(S.stars>(P.g.ped||0))P.g.ped=S.stars}}
+  S.view='sum';save();render();window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;var a=el.dataset.a,v=el.dataset.v;
+  if(el.disabled)return;
+  if(a==='go')setRoute(v);
+  else if(a==='st')startSes('st',+v);
+  else if(a==='gm')startSes(v);
+  else if(a==='again'){if(S)startSes(S.kind,S.id);}
+  else if(!S)return;
+  else if(a==='grp')grp(el.dataset.s,+el.dataset.g,el.dataset.o);
+  else if(a==='opt')opt(+v);
+  else if(a==='proc')proc();
+  else if(a==='pad')pad(+v);
+  else if(a==='again2')again2();
+  else if(a==='next')next();
+  else if(a==='fin')finish();
+});
+window.NA={S:function(){return S},tot:tot,keyOf:keyOf,ST:ST};
+render();
+})();
+</script>
+
+</body></html>
